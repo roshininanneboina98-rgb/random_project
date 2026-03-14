@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenSprout Seeds - Grow Your Garden Naturally</title>
+    <meta name="description" content="Buy premium vegetable, flower, and herb seeds online. Sustainable gardening starts here with eco-friendly seed packets and expert growing guides.">
+    <meta name="keywords" content="buy seeds online, vegetable seeds, flower seeds, organic gardening, sustainable seeds">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Modern CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--background-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: var(--primary-green);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 25px;
+            padding: 0.5rem 1rem;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            padding: 0.3rem;
+            width: 200px;
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            color: var(--primary-green);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735');
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background: var(--secondary-green);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Featured Categories */
+        .categories {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 3rem;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .category-card h3 {
+            padding: 1rem;
+            color: var(--primary-green);
+        }
+
+        /* Product Cards */
+        .products {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1rem;
+            transition: box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+            color: var(--primary-green);
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--accent-earth);
+        }
+
+        .rating {
+            color: #FFD700;
+            margin: 0.5rem 0;
+        }
+
+        .add-to-cart {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 0.7rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: var(--secondary-green);
+        }
+
+        /* Filter Sidebar */
+        .filter-sidebar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-group h4 {
+            margin-bottom: 0.8rem;
+            color: var(--primary-green);
+        }
+
+        .filter-option {
+            display: block;
+            margin: 0.5rem 0;
+        }
+
+        /* Newsletter Section */
+        .newsletter {
+            background: var(--primary-green);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 2rem auto 0;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            background: var(--accent-earth);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background: #6B4423;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <i class="fas fa-seedling"></i>
+            GreenSprout Seeds
+        </a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/products">Shop</a>
+            <a href="/about">About Us</a>
+            <a href="/blog">Blog</a>
+            <a href="/contact">Contact</a>
+            <a href="/cart"><i class="fas fa-shopping-cart"></i> Cart (0)</a>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search seeds...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Grow Your Garden, One Seed at a Time</h1>
+            <p>Discover premium, sustainable seeds for your perfect garden</p>
+            <a href="/products" class="cta-button">Shop Seeds Now</a>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="categories">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5" alt="Vegetable seeds">
+                <h3>Vegetables</h3>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1533035353720-f1c6a75cd9ab" alt="Fruit seeds">
+                <h3>Fruits</h3>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1519378056370-7a5c534c6c8b" alt="Flower seeds">
+                <h3>Flowers</h3>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1599607604791-cb38f6bb4ba3" alt="Herb seeds">
+                <h3>Herbs</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="products">
+        <div class="filter-sidebar">
+            <h3>Filter Seeds</h3>
+            <div class="filter-group">
+                <h4>Plant Type</h4>
+                <label class="filter-option">
+                    <input type="checkbox"> Vegetables
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox"> Fruits
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox"> Flowers
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox"> Herbs
+                </label>
+            </div>
+            <div class="filter-group">
+                <h4>Season</h4>
+                <label class="filter-option">
+                    <input type="checkbox"> Spring
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox"> Summer
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox"> Fall
+                </label>
+                <label class="filter-option">
+                    <input type="checkbox"> Winter
+                </label>
+            </div>
+            <div class="filter-group">
+                <h4>Price Range</h4>
+                <input type="range" min="0" max="50" value="25" class="price-range">
+                <div>Up to $25</div>
+            </div>
+        </div>
+
+        <!-- Featured Products -->
+        <h2 class="section-title">Popular Seeds</h2>
+        <div class="product-grid">
+            <!-- Product Card 1 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5" alt="Tomato seeds" class="product-image">
+                <h3 class="product-title">Heirloom Tomato Seeds</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    (45 reviews)
+                </div>
+                <p class="product-price">$4.99</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1533035353720-f1c6a75cd9ab" alt="Strawberry seeds" class="product-image">
+                <h3 class="product-title">Wild Strawberry Seeds</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    (32 reviews)
+                </div>
+                <p class="product-price">$3.99</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1519378056370-7a5c534c6c8b" alt="Sunflower seeds" class="product-image">
+                <h3 class="product-title">Mammoth Sunflower Seeds</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    (78 reviews)
+                </div>
+                <p class="product-price">$2.99</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <!-- Product Card 4 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1599607604791-cb38f6bb4ba3" alt="Basil seeds" class="product-image">
+                <h3 class="product-title">Sweet Basil Seeds</h3>
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    (56 reviews)
+                </div>
+                <p class="product-price">$2.49</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="newsletter">
+        <h2>Get Gardening Tips & Special Offers</h2>
+        <p>Subscribe to our newsletter for seasonal planting guides and exclusive discounts</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Subscribe</button>
+        </form>
+    </section>
+</body>
+</html>
